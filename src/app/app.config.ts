@@ -3,7 +3,12 @@ import {
   provideBrowserGlobalErrorListeners,
   TransferState,
 } from '@angular/core';
-import { provideRouter } from '@angular/router';
+import {
+  provideRouter,
+  withComponentInputBinding,
+  withInMemoryScrolling,
+  withRouterConfig,
+} from '@angular/router';
 
 import { routes } from './app.routes';
 import {
@@ -18,7 +23,13 @@ import { translateBrowserLoaderFactory } from './shared/services/translate-clien
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideRouter(routes),
+    provideRouter(
+      routes,
+      withComponentInputBinding(),
+      withInMemoryScrolling({ anchorScrolling: 'enabled', scrollPositionRestoration: 'enabled' }),
+      // A second click on the same menu entry must scroll again
+      withRouterConfig({ onSameUrlNavigation: 'reload' }),
+    ),
     provideClientHydration(withEventReplay(), withNoIncrementalHydration()),
     provideHttpClient(),
     provideTranslateService({

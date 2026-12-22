@@ -1,6 +1,5 @@
-import { DOCUMENT, inject, Injectable, PLATFORM_ID } from '@angular/core';
+import { DOCUMENT, inject, Injectable } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
-import { isPlatformBrowser } from '@angular/common';
 
 @Injectable({
   providedIn: 'root',
@@ -9,20 +8,14 @@ export class SeoService {
   private meta = inject(Meta);
   private title = inject(Title);
   private document = inject(DOCUMENT);
-  private platformId = inject(PLATFORM_ID);
 
   setCanonicalUrl(url: string) {
-    if (isPlatformBrowser(this.platformId)) {
-      const existingLink = this.document.querySelector('link[rel="canonical"]');
-      if (existingLink) {
-        existingLink.remove();
-      }
+    this.document.querySelector('link[rel="canonical"]')?.remove();
 
-      const link: HTMLLinkElement = this.document.createElement('link');
-      link.setAttribute('rel', 'canonical');
-      link.setAttribute('href', url);
-      this.document.head.appendChild(link);
-    }
+    const link: HTMLLinkElement = this.document.createElement('link');
+    link.setAttribute('rel', 'canonical');
+    link.setAttribute('href', url);
+    this.document.head.appendChild(link);
   }
 
   setMetaTags(config: { title: string; description: string; image: string; url: string }) {

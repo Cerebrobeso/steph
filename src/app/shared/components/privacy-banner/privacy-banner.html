@@ -1,21 +1,20 @@
-@if (showPrivacyBanner()) {
-  <section class="fixed left-4 bottom-4 right-4 md:w-[450px] border-white" hlmCard>
-    <div hlmCardHeader>
-      <h3 hlmCardTitle>{{ 'privacy-banner.title' | translate }}</h3>
-      <p hlmCardDescription>
-        {{ 'privacy-banner.desc' | translate }}
-        <a
-          class="underline"
-          [href]="language() === 'it' ? 'privacy-policy-it' : 'privacy-policy-en'"
-          target="_blank"
-          >privacy policy</a
-        >
-      </p>
-      <div hlmCardAction>
-        <button (click)="hidePrivacyBanner()" class="w-full" hlmBtn size="sm" variant="outline">
-          {{ 'misc.close' | translate }}
-        </button>
-      </div>
-    </div>
-  </section>
+@if (visible()) {
+  <aside
+    class="border-ink bg-surface animate-enter fixed right-4 bottom-4 left-4 z-10 flex flex-col gap-1 rounded-[20px] border-2 py-3 pr-12 pl-4 text-sm shadow-xl md:right-auto md:w-[320px]"
+    [attr.aria-label]="'privacy-banner.title' | translate"
+  >
+    <p class="font-semibold">{{ 'privacy-banner.title' | translate }}</p>
+    <p class="text-muted">
+      {{ 'privacy-banner.desc' | translate }}
+      <a class="underline" [routerLink]="'/privacy-policy-' + lang()">privacy policy</a>.
+    </p>
+    <button
+      type="button"
+      class="hover:bg-page absolute top-0 right-0 flex size-11 items-center justify-center rounded-full"
+      [attr.aria-label]="'nav.close' | translate"
+      (click)="visible.set(false)"
+    >
+      <ng-icon name="lucideX" size="20px" aria-hidden="true" />
+    </button>
+  </aside>
 }

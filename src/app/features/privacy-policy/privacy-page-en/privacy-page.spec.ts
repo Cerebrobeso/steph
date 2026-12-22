@@ -1,22 +1,13 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { PrivacyPage } from './privacy-page';
 
 describe('PrivacyPage', () => {
-  let component: PrivacyPage;
-  let fixture: ComponentFixture<PrivacyPage>;
-
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [PrivacyPage],
-    }).compileComponents();
-
-    fixture = TestBed.createComponent(PrivacyPage);
-    component = fixture.componentInstance;
+  it('has a single h1', async () => {
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
+    const fixture = TestBed.createComponent(PrivacyPage);
     await fixture.whenStable();
-  });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+    expect((fixture.nativeElement as HTMLElement).querySelectorAll('h1').length).toBe(1);
   });
 });

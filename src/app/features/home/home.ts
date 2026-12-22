@@ -1,79 +1,38 @@
-import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import {
-  lucideCheck,
-  lucideCheckCheck,
-  lucideCheckCircle,
-  lucideCircle,
-  lucideCircleUserRound,
-  lucideMail,
-  lucideMapPin,
-  lucidePhone,
+  lucideArrowRight,
+  lucideMinus,
+  lucidePause,
+  lucidePlay,
+  lucidePlus,
 } from '@ng-icons/lucide';
-import { Sidebar } from '../../core/components/sidebar/sidebar';
-import { Header } from '../../core/components/header/header';
-import { InViewDirective } from '../../shared/directives/inview.directive';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
-import { map } from 'rxjs';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { RouterLink } from '@angular/router';
+import { TranslatePipe } from '@ngx-translate/core';
+import { Contact } from '../../core/components/contact/contact';
+import { ProjectCard } from '../../core/components/project-card/project-card';
 import { portfolioData } from '../../data/portfolio.data';
-import { HlmItemImports } from '@spartan-ng/helm/item';
-import { HlmButtonImports } from '@spartan-ng/helm/button';
-import { HlmSheet, HlmSheetContent, HlmSheetTrigger } from '@spartan-ng/helm/sheet';
-import { BrnSheetContent } from '@spartan-ng/brain/sheet';
-import { PrivacyBanner } from '../../shared/components/privacy-banner/privacy-banner';
+import { seoData } from '../../data/seo.data';
+import { LanguageService } from '../../shared/services/language.service';
+import { SeoService } from '../../shared/services/seo.service';
 
 @Component({
   selector: 'app-home',
-  imports: [
-    NgIcon,
-    Sidebar,
-    Header,
-    InViewDirective,
-    TranslatePipe,
-    HlmItemImports,
-    HlmButtonImports,
-    HlmSheetTrigger,
-    HlmSheet,
-    BrnSheetContent,
-    HlmSheetContent,
-    PrivacyBanner,
-  ],
-  providers: [
-    provideIcons({
-      lucideMail,
-      lucidePhone,
-      lucideMapPin,
-      lucideCircle,
-      lucideCheck,
-      lucideCheckCheck,
-      lucideCheckCircle,
-      lucideCircleUserRound,
-    }),
+  imports: [RouterLink, TranslatePipe, Contact, ProjectCard, NgIcon],
+  viewProviders: [
+    provideIcons({ lucideArrowRight, lucideMinus, lucidePause, lucidePlay, lucidePlus }),
   ],
   templateUrl: './home.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  styleUrl: './home.css',
 })
 export class Home {
-  private translateService = inject(TranslateService);
-
-  activeSection = signal<string>('about');
-  language = toSignal(
-    this.translateService.onLangChange.pipe<'it' | 'en'>(
-      map((event) => event.lang as keyof { it: string; en: string }),
-    ),
-    {
-      initialValue: 'it' as keyof { it: string; en: string },
-    },
-  );
-
-  onSectionInView(sectionId: string, isInView: boolean) {
-    if (isInView) {
-      this.activeSection.set(sectionId);
-    }
-  }
-
-  protected readonly portfolioData = portfolioData;
   protected readonly data = portfolioData;
+  protected readonly lang = inject(LanguageService).lang;
+  protected readonly marqueePaused = signal(false);
+  /** Skill level 1-3 to its written label */
+  protected readonly levels = ['misc.base', 'misc.medium', 'misc.advanced'];
+
+  constructor() {
+    inject(SeoService).setMetaTags(seoData.home);
+  }
 }

@@ -1,32 +1,50 @@
 {
+	"nav": {
+		"about": "Chi sono",
+		"projects": "Progetti",
+		"experience": "Esperienza",
+		"skills": "Competenze",
+		"menu": "Menu",
+		"close": "Chiudi",
+		"main": "Navigazione principale",
+		"skip": "Vai al contenuto"
+	},
+	"hero": {
+		"title-1": "Ciao, sono Stefano.",
+		"title-2": "Costruisco app web e mobile.",
+		"lead": "Frontend Developer a Brescia. Angular, Ionic/Capacitor e TypeScript da oltre 5 anni.",
+		"cta": "Guarda i progetti",
+		"featured": "La mia app per le finanze personali",
+		"tools": "Cosa uso",
+		"years": "anni tra app, siti e design. Oggi Web Application Developer in KerberosWeb."
+	},
+	"projects": {
+		"swipe": "Scorri di lato",
+		"open": "Apri il progetto",
+		"next": "Progetto successivo",
+		"portrait": "Ritratto di Stefano Silvestro",
+		"how": "Com’è fatto",
+		"code": "Codice su GitHub"
+	},
+	"marquee": {
+		"pause": "Ferma lo scorrimento",
+		"play": "Riprendi lo scorrimento"
+	},
+	"contact": {
+		"button": "Inviami un’email",
+		"write": "Scrivimi"
+	},
 	"misc": {
 		"advanced": "Avanzato",
 		"base": "Base",
-		"change-language": "Cambia lingua",
-		"close": "Chiudi",
-		"copied": "Email copiata!",
-		"copy-email": "Copia email",
-		"email": "Email",
-		"location": "Località",
-		"medium": "Consolidato",
-		"message": "Messaggio",
-		"message-placeholder": "Il tuo messaggio...",
-		"name": "Nome",
-		"name-placeholder": "Il tuo nome",
-		"open-github": "Apri Github",
-		"open-instagram": "Apri Instagram",
-		"open-linkedin": "Apri Linkedin",
-		"open-privacy": "Apri la pagina per la privacy policy",
-		"phone": "Telefono",
-		"send-emil": "Inviami un'email",
-		"send-message": "Inviami un'email"
+		"medium": "Consolidato"
 	},
 	"privacy-banner": {
-		"desc": "Se vuoi saperne di più leggi la",
-		"title": "Utilizzo analytics anonimi."
+		"desc": "Niente analytics né cookie. Dettagli nella",
+		"title": "Non traccio nessun dato."
 	},
 	"title": {
-		"about": "Chi sono ",
+		"about": "Chi sono",
 		"backend": "Backend",
 		"cms": "CMS",
 		"contact": "Contattami",
@@ -34,11 +52,8 @@
 		"design": "Design",
 		"experience": "Esperienza",
 		"frontend": "Frontend",
-		"info": "Info",
 		"integration": "Integrazione",
-		"other": "Altre",
 		"projects": "Progetti",
-		"skills": "Competenze",
-		"write-me": "Scrivimi"
+		"skills": "Competenze"
 	}
 }

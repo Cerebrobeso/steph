@@ -1,29 +1,47 @@
 {
+	"nav": {
+		"about": "About",
+		"projects": "Projects",
+		"experience": "Experience",
+		"skills": "Skills",
+		"menu": "Menu",
+		"close": "Close",
+		"main": "Main navigation",
+		"skip": "Skip to content"
+	},
+	"hero": {
+		"title-1": "Hi, I’m Stefano.",
+		"title-2": "I build web and mobile apps.",
+		"lead": "Frontend Developer based in Brescia. Angular, Ionic/Capacitor and TypeScript for over 5 years.",
+		"cta": "See the projects",
+		"featured": "My personal finance app",
+		"tools": "What I use",
+		"years": "years across apps, websites and design. Currently Web Application Developer at KerberosWeb."
+	},
+	"projects": {
+		"swipe": "Swipe sideways",
+		"open": "Open the project",
+		"next": "Next project",
+		"portrait": "Portrait of Stefano Silvestro",
+		"how": "How it’s made",
+		"code": "Code on GitHub"
+	},
+	"marquee": {
+		"pause": "Pause scrolling",
+		"play": "Resume scrolling"
+	},
+	"contact": {
+		"button": "Send me an email",
+		"write": "Write to me"
+	},
 	"misc": {
 		"advanced": "Advanced",
 		"base": "Base",
-		"change-language": "Change Language",
-		"close": "Close",
-		"copied": "Email copied!",
-		"copy-email": "Copy email",
-		"email": "Email",
-		"location": "Location",
-		"medium": "Strong",
-		"message": "Message",
-		"message-placeholder": "Your message...",
-		"name": "Name",
-		"name-placeholder": "Your name",
-		"open-github": "Open Github",
-		"open-instagram": "Open Instagram",
-		"open-linkedin": "Open Linkedin",
-		"open-privacy": "Open the privacy policy page",
-		"phone": "Telephone",
-		"send-emil": "Send me an email",
-		"send-message": "Send me an email"
+		"medium": "Strong"
 	},
 	"privacy-banner": {
-		"desc": "If you want to know more, read the",
-		"title": "I use anonymous analytics."
+		"desc": "No analytics, no cookies. Details in the",
+		"title": "I don’t track any data."
 	},
 	"title": {
 		"about": "About",
@@ -34,11 +52,8 @@
 		"design": "Design",
 		"experience": "Experience",
 		"frontend": "Frontend",
-		"info": "Info",
 		"integration": "Integration",
-		"other": "Other",
 		"projects": "Projects",
-		"skills": "Skills",
-		"write-me": "Write to me"
+		"skills": "Skills"
 	}
 }

@@ -1,0 +1,24 @@
+<footer class="flex flex-col gap-5 px-5 py-10 lg:px-10">
+  <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+    <div>
+      <a routerLink="/" class="font-display flex min-h-11 items-center text-xl font-bold">
+        {{ data.personal.name }}
+      </a>
+      <p class="text-muted">{{ data.personal.title }} · {{ data.personal.location[lang()] }}</p>
+    </div>
+    <ul class="flex flex-col items-start gap-2 lg:flex-row">
+      @for (item of social; track item.label) {
+        <li>
+          <a [href]="item.url" target="_blank" rel="noopener" class="btn btn-light">
+            {{ item.label }}
+            <ng-icon name="lucideArrowRight" size="20px" aria-hidden="true" />
+          </a>
+        </li>
+      }
+      <li>
+        <a [routerLink]="'/privacy-policy-' + lang()" class="btn btn-light">Privacy policy</a>
+      </li>
+    </ul>
+  </div>
+  <p class="text-muted text-sm font-semibold">© {{ year }} {{ data.personal.name }}</p>
+</footer>

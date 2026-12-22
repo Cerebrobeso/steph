@@ -1,0 +1,26 @@
+@let p = project();
+
+<a
+  [routerLink]="'/progetti/' + p.id"
+  class="tile border-line lift flex h-full flex-col gap-2 border-2 p-4"
+>
+  <img
+    [src]="p.image"
+    alt=""
+    width="1440"
+    height="900"
+    loading="lazy"
+    class="h-[220px] w-full rounded-2xl object-cover"
+    [class]="p.imagePosition"
+  />
+  <span class="flex flex-col gap-2.5 p-3">
+    <span class="eyebrow text-primary">{{ p.eyebrow[lang()] }}</span>
+    <h3 class="text-title">{{ p.title }}</h3>
+    <span class="text-muted">{{ p.description[lang()] }}</span>
+    <span class="text-sm font-semibold">{{ p.stack }}</span>
+    <span class="text-primary flex items-center gap-2 font-semibold">
+      {{ 'projects.open' | translate }}
+      <ng-icon name="lucideArrowRight" size="20px" aria-hidden="true" />
+    </span>
+  </span>
+</a>

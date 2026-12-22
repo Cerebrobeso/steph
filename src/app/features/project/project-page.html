@@ -1,0 +1,60 @@
+<div class="flex flex-col gap-4 px-5 lg:gap-6 lg:px-10">
+  <div class="tile animate-enter flex flex-col items-start gap-5 p-6 lg:p-12">
+    <nav aria-label="Breadcrumb" class="text-muted text-sm font-semibold">
+      <ol class="flex flex-wrap gap-1.5">
+        <li><a routerLink="/" class="underline">Home</a> /</li>
+        <li>
+          <a routerLink="/" fragment="projects" class="underline">{{
+            'title.projects' | translate
+          }}</a>
+          /
+        </li>
+        <li aria-current="page">{{ project().title }}</li>
+      </ol>
+    </nav>
+    <p class="eyebrow text-primary">{{ project().eyebrow[lang()] }}</p>
+    <h1 class="page-title">{{ project().title }}</h1>
+    <p class="text-muted text-xl">{{ project().lead[lang()] }}</p>
+    <div class="flex flex-wrap gap-3">
+      @if (project().live; as live) {
+        <a [href]="live.url" target="_blank" rel="noopener" class="btn btn-primary"
+          >{{ live.label[lang()] }} <ng-icon name="lucideArrowRight" size="20px" aria-hidden="true"
+        /></a>
+      }
+      <a [href]="project().code" target="_blank" rel="noopener" class="btn btn-secondary">{{
+        'projects.code' | translate
+      }}</a>
+    </div>
+  </div>
+  <img
+    [src]="project().image"
+    [alt]="project().imageAlt[lang()]"
+    width="1440"
+    height="900"
+    class="rounded-tile h-[220px] w-full object-cover md:h-[500px] lg:h-[850px]"
+    [class]="project().imagePosition"
+  />
+</div>
+
+<section class="section flex flex-col gap-8" aria-labelledby="how-title">
+  <h2 id="how-title" class="section-title">{{ 'projects.how' | translate }}</h2>
+  <ol class="grid gap-4 lg:cols-2 lg:gap-6">
+    @for (block of project().blocks; track $index) {
+      <li
+        class="rounded-tile reveal flex flex-col gap-3 p-7"
+        [class]="$last ? 'bg-accent' : 'bg-surface'"
+      >
+        <p class="eyebrow" [class]="$last ? '' : 'text-muted'">0{{ $index + 1 }}</p>
+        <h3 class="text-xl">{{ block.title[lang()] }}</h3>
+        <p [class]="$last ? '' : 'text-muted'">{{ block.text[lang()] }}</p>
+      </li>
+    }
+  </ol>
+</section>
+
+<section class="section flex flex-col gap-8" aria-labelledby="next-title">
+  <h2 id="next-title" class="section-title">{{ 'projects.next' | translate }}</h2>
+  <app-project-card class="reveal max-w-[437px]" [project]="next()" />
+</section>
+
+<app-contact />

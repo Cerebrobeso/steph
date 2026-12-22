@@ -1,118 +1,86 @@
-<nav
-  class="container lg:mx-auto flex h-16 items-center justify-between px-8 backdrop-blur bg-background/95 supports-[backdrop-filter]:bg-background/60 rounded-lg border"
->
-  <h1 class="text-xl font-bold relative title overflow-hidden">
-    {{ portfolioData.personal.payoff }}
-  </h1>
+<header class="flex h-20 items-center justify-between gap-4 px-5 lg:h-24 lg:px-10">
+  <a routerLink="/" class="font-display flex min-h-11 items-center text-xl font-bold">
+    Stefano Silvestro
+  </a>
 
-  <div class="flex items-end gap-6">
-    <ul class="items-center gap-6 overflow-x-hidden max-w-32.5 lg:max-w-full hidden lg:flex">
-      <li>
+  <nav class="hidden items-center gap-3 lg:flex" [attr.aria-label]="'nav.main' | translate">
+    @for (link of links; track link.fragment) {
+      <a
+        routerLink="/"
+        [fragment]="link.fragment"
+        class="hover:bg-surface flex min-h-11 items-center rounded-full px-3.5 text-base font-semibold transition"
+        >{{ link.label | translate }}</a
+      >
+    }
+    <div class="border-muted flex rounded-full border p-0.5">
+      @for (lang of languages; track lang) {
         <button
-          (click)="scrollToSection('about')"
-          [routerLinkActive]="'active'"
-          [routerLink]="'/'"
-          [variant]="activeSection() === 'about' ? 'outline' : 'ghost'"
-          class="cursor-pointer min-w-26.25 transition-all"
-          data-section="about"
-          fragment="about"
-          hlmBtn
+          type="button"
+          class="aria-pressed:bg-ink aria-pressed:text-page min-h-11 min-w-11 rounded-full text-base font-semibold uppercase"
+          [attr.lang]="lang"
+          [attr.aria-pressed]="language.lang() === lang"
+          (click)="language.set(lang)"
         >
-          {{ 'title.about' | translate }}
+          {{ lang }}
         </button>
-      </li>
-      <li>
-        <button
-          (click)="scrollToSection('experience')"
-          [routerLink]="'/'"
-          [variant]="activeSection() === 'experience' ? 'outline' : 'ghost'"
-          class="cursor-pointer min-w-26.25 tr1ansition-all"
-          data-section="experience"
-          fragment="experience"
-          hlmBtn
-        >
-          {{ 'title.experience' | translate }}
-        </button>
-      </li>
-      <li>
-        <button
-          (click)="scrollToSection('skills')"
-          [routerLink]="'/'"
-          [variant]="activeSection() === 'skills' ? 'outline' : 'ghost'"
-          class="cursor-pointer min-w-30 transition-all"
-          data-section="skills"
-          fragment="skills"
-          hlmBtn
-        >
-          {{ 'title.skills' | translate }}
-        </button>
-      </li>
-      @if (portfolioData.projects.length > 0) {
-        <li>
-          <button
-            (click)="scrollToSection('projects')"
-            [routerLink]="'/'"
-            [variant]="activeSection() === 'projects' ? 'outline' : 'ghost'"
-            class="cursor-pointer min-w-26.25 transition-all"
-            data-section="projects"
-            fragment="projects"
-            hlmBtn
+      }
+    </div>
+    <a routerLink="/" fragment="contact" class="btn btn-dark">{{ 'contact.write' | translate }}</a>
+  </nav>
+
+  <button type="button" class="btn btn-secondary lg:hidden" popovertarget="site-menu">
+    {{ 'nav.menu' | translate }}
+  </button>
+
+  <div
+    #menu
+    id="site-menu"
+    popover
+    class="bg-page text-ink m-0 h-dvh max-h-none w-screen max-w-none p-0 transition-discrete duration-300 open:translate-y-0 lg:hidden starting:open:-translate-y-8"
+  >
+    <div class="flex h-20 items-center justify-between px-5">
+      <span class="font-display text-xl font-bold">Stefano Silvestro</span>
+      <button
+        type="button"
+        class="btn btn-secondary"
+        popovertarget="site-menu"
+        popovertargetaction="hide"
+      >
+        {{ 'nav.close' | translate }}
+      </button>
+    </div>
+    <nav class="px-5" [attr.aria-label]="'nav.main' | translate">
+      <div class="tile flex flex-col items-start p-4">
+        @for (link of links; track link.fragment) {
+          <a
+            routerLink="/"
+            [fragment]="link.fragment"
+            class="flex min-h-12 w-full items-center px-3.5 text-base font-semibold"
+            (click)="menu.hidePopover()"
+            >{{ link.label | translate }}</a
           >
-            {{ 'title.projects' | translate }}
-          </button>
-        </li>
-      }
-      <li>
-        <button
-          (click)="scrollToSection('contact')"
-          [routerLink]="'/'"
-          [variant]="activeSection() === 'contact' ? 'outline' : 'ghost'"
-          class="cursor-pointer min-w-26.25 transition-all"
-          data-section="contact"
-          fragment="contact"
-          hlmBtn
-        >
-          {{ 'title.contact' | translate }}
-        </button>
-      </li>
-    </ul>
-
-    <hlm-sheet class="block lg:hidden" side="right">
-      @if (showBtn$$()) {
-        <button class="cursor-pointer" hlmBtn hlmSheetTrigger>
-          <ng-icon hlmMenuIcon name="lucideCircleUserRound"></ng-icon>
-        </button>
-      }
-      <hlm-sheet-content *brnSheetContent="let ctx">
-        <div class="grid flex-1 auto-rows-min gap-6 px-4">
-          <app-sidebar />
+        }
+        <div class="border-muted flex rounded-full border p-0.5">
+          @for (lang of languages; track lang) {
+            <button
+              type="button"
+              class="aria-pressed:bg-ink aria-pressed:text-page min-h-11 min-w-11 rounded-full text-base font-semibold uppercase"
+              [attr.lang]="lang"
+              [attr.aria-pressed]="language.lang() === lang"
+              (click)="language.set(lang)"
+            >
+              {{ lang }}
+            </button>
+          }
         </div>
-      </hlm-sheet-content>
-    </hlm-sheet>
-
-    <button
-      [hlmMenubarTrigger]="languageMenu"
-      [hlmTooltip]="'misc.change-language' | translate"
-      aria-describedby="Cambia lingua"
-      class="cursor-pointer w-25"
-      hlmBtn
-      variant="outline"
-    >
-      <ng-icon [name]="currentFlag()" hlmMenuIcon />
-      {{ currentLanguage() }}
-    </button>
-
-    <ng-template #languageMenu>
-      <hlm-dropdown-menu class="w-40">
-        <button (triggered)="changeLanguage('en')" hlmDropdownMenuItem>
-          <ng-icon hlmMenuIcon name="flagGb" />
-          English
-        </button>
-        <button (triggered)="changeLanguage('it')" hlmDropdownMenuItem>
-          <ng-icon hlmMenuIcon name="flagIt" />
-          Italiano
-        </button>
-      </hlm-dropdown-menu>
-    </ng-template>
+      </div>
+      <a
+        routerLink="/"
+        fragment="contact"
+        class="btn btn-dark mt-2 w-full"
+        (click)="menu.hidePopover()"
+        >{{ 'contact.write' | translate }}</a
+      >
+    </nav>
   </div>
-</nav>
+</header>

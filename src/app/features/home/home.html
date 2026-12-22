@@ -1,223 +1,237 @@
-<div class="container p-0 flex flex-col">
-  <!-- Header full-width -->
-  <header
-    class="lg:w-full h-16 lg:mt-4 lg:mb-8 z-999 fixed lg:sticky top-4 mx-3 lg:mx-0"
-    style="right: 0; left: 0"
-  >
-    <app-header [(activeSection)]="activeSection"></app-header>
-  </header>
-
-  <!-- Container per sidebar e contenuto -->
-  <div class="flex">
-    <!-- Sidebar -->
-    <aside class="hidden lg:block w-80 sticky lg:top-28 self-start max-h-screen overflow-y-auto">
-      <app-sidebar></app-sidebar>
-    </aside>
-
-    <!-- Contenuto principale scrollabile -->
-    <main class="flex-1 main-content pt-27.5 lg:pt-0 lg:mb-[50vh]">
-      <div class="p-3 md:p-0 lg:pl-8">
-        <div
-          class="px-8 lg:hidden mb-8 rounded-lg backdrop-blur bg-background/95 supports-[backdrop-filter]:bg-background/60"
-          hlmItem
-          variant="outline"
-        >
-          <div hlmItemContent>
-            <div class="text-lg" hlmItemTitle>{{ portfolioData.personal.name }}</div>
-            <p class="text-base" hlmItemDescription>{{ portfolioData.personal.title }}</p>
-          </div>
-          <div hlmItemActions>
-            <hlm-sheet side="right">
-              <button hlmBtn hlmSheetTrigger>
-                <ng-icon hlmMenuIcon name="lucideCircleUserRound"></ng-icon>
-              </button>
-              <hlm-sheet-content *brnSheetContent="let ctx">
-                <div class="grid flex-1 auto-rows-min gap-6 px-4">
-                  <app-sidebar />
-                </div>
-              </hlm-sheet-content>
-            </hlm-sheet>
-          </div>
-        </div>
-        <!-- Chi Sono -->
-        <section
-          (inView)="onSectionInView('about', $event)"
-          appInView
-          class="min-h-80 mb-8 border rounded-lg bg-card p-8"
-          id="about"
-        >
-          <h2 class="text-3xl font-bold mb-6">
-            {{ 'title.about' | translate }}
-          </h2>
-          <div
-            [innerHTML]="portfolioData.about[language()]"
-            class="prose prose-lg dark:prose-invert max-w-none"
-          ></div>
-        </section>
-
-        <!-- Esperienza -->
-        <section
-          (inView)="onSectionInView('experience', $event)"
-          appInView
-          class="min-h-80 mb-8 border rounded-lg bg-card p-8"
-          id="experience"
-        >
-          <h2 class="text-3xl font-bold mb-6">
-            {{ 'title.experience' | translate }}
-          </h2>
-          <div class="space-y-8">
-            @let experiences = portfolioData.experience;
-            @for (exp of experiences; track $index + '-exp'; let first = $first) {
-              <div
-                [class.border-muted]="!first"
-                [class.border-primary]="first"
-                class="border-l-2 border-primary pl-6"
-              >
-                <div
-                  class="flex items-start md:items-center gap-2 mb-2 flex-col md:flex-row justify-between"
-                >
-                  <h3 class="text-xl font-semibold">
-                    {{ exp.role[language()] }}
-                  </h3>
-                  <span class="text-sm text-muted-foreground">
-                    {{ exp.duration[language()] }}
-                  </span>
-                </div>
-                <p class="text-sm font-medium text-muted-foreground mb-2">
-                  {{ exp.company }}
-                </p>
-                <p class="text-muted-foreground">
-                  {{ exp.description[language()] }}
-                </p>
-              </div>
-            }
-          </div>
-        </section>
-
-        <!-- Competenze -->
-        <section
-          (inView)="onSectionInView('skills', $event)"
-          appInView
-          class="min-h-80 mb-8 border rounded-lg bg-card p-8"
-          id="skills"
-        >
-          <div class="flex justify-between flex-col md:flex-row">
-            <h2 class="text-3xl font-bold mb-6">
-              {{ 'title.skills' | translate }}
-            </h2>
-            <div class="flex gap-5 md:mt-3 mb-3 md:mb-0">
-              <div>
-                <ng-icon class="text-gray-400 text-[length:--spacing(3)]" name="lucideCircle" />
-                {{ 'misc.base' | translate }}
-              </div>
-              <div>
-                <ng-icon class="text-blue-500 text-[length:--spacing(3)]" name="lucideCircle" />
-                {{ 'misc.medium' | translate }}
-              </div>
-              <div>
-                <ng-icon class="text-purple-600 text-[length:--spacing(3)]" name="lucideCheckCircle" />
-                {{ 'misc.advanced' | translate }}
-              </div>
-            </div>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            @for (skill of portfolioData.skills; track skill.title) {
-              <div class="p-6 border rounded-lg bg-card">
-                <h3 class="text-lg font-semibold mb-4">{{ skill.title | translate }}</h3>
-                <ul class="space-y-2">
-                  @for (item of skill.items; track item.name) {
-                    <li class="flex items-center gap-2">
-                      @switch (item.level) {
-                        @case (1) {
-                          <ng-icon class="text-gray-400 text-[length:--spacing(3)]" name="lucideCircle" />
-                        }
-                        @case (2) {
-                          <ng-icon class="text-blue-500 text-[length:--spacing(3)]" name="lucideCircle" />
-                        }
-                        @case (3) {
-                          <ng-icon class="text-purple-600 text-[length:--spacing(3)]" name="lucideCheckCircle" />
-                        }
-                      }
-                      <span class="text-muted-foreground">{{ item.name }}</span>
-                    </li>
-                  }
-                </ul>
-              </div>
-            }
-          </div>
-        </section>
-
-        <!-- Progetti -->
-        @if (portfolioData.projects.length > 0) {
-          <section
-            (inView)="onSectionInView('projects', $event)"
-            appInView
-            class="min-h-80 mb-8 border rounded-lg bg-card p-8"
-            id="projects"
-          >
-            <h2 class="text-3xl font-bold mb-6">
-              {{ 'title.projects' | translate }}
-            </h2>
-            <div class="grid gap-6">
-              <div class="p-6 border rounded-lg bg-card hover:shadow-lg transition-shadow">
-                <h3 class="text-xl font-semibold mb-2">E-commerce Platform</h3>
-                <p class="text-muted-foreground mb-4">
-                  Piattaforma e-commerce completa con gestione prodotti, carrello e pagamenti.
-                </p>
-                <div class="flex gap-2">
-                  <span class="px-3 py-1 text-xs rounded-full bg-primary/10 text-primary"
-                    >Angular</span
-                  >
-                  <span class="px-3 py-1 text-xs rounded-full bg-primary/10 text-primary"
-                    >Stripe</span
-                  >
-                </div>
-              </div>
-
-              <div class="p-6 border rounded-lg bg-card hover:shadow-lg transition-shadow">
-                <h3 class="text-xl font-semibold mb-2">Task Management App</h3>
-                <p class="text-muted-foreground mb-4">
-                  Applicazione mobile per la gestione delle attività con sincronizzazione cloud.
-                </p>
-                <div class="flex gap-2">
-                  <span class="px-3 py-1 text-xs rounded-full bg-primary/10 text-primary"
-                    >Ionic</span
-                  >
-                  <span class="px-3 py-1 text-xs rounded-full bg-primary/10 text-primary"
-                    >Capacitor</span
-                  >
-                </div>
-              </div>
-            </div>
-          </section>
-        }
-
-        <!-- Contatti -->
-        <section
-          (inView)="onSectionInView('contact', $event)"
-          appInView
-          class="min-h-80 border rounded-lg bg-card p-8 mb-12"
-          id="contact"
-        >
-          <h2 class="text-3xl font-bold mb-6">
-            {{ 'title.contact' | translate }}
-          </h2>
-          <p class="text-muted-foreground mb-8">
-            {{ 'title.contact-desc' | translate }}
-          </p>
-
-          <div class="w-full flex justify-center">
-            <a
-              [href]="'mailto:' + portfolioData.personal.email"
-              class="m-auto px-6 py-2 bg-primary text-primary-foreground rounded-md hover:bg-primary/90 transition-colors"
-            >
-              {{ 'misc.send-message' | translate }}
-            </a>
-          </div>
-        </section>
+<section class="flex flex-col gap-4 px-5 lg:gap-6 lg:px-10">
+  <div class="lg:cols-hero flex flex-col-reverse gap-4 lg:grid lg:gap-6">
+    <div class="tile animate-enter flex flex-col justify-center gap-6 p-6 lg:p-12">
+      <h1 class="page-title">
+        {{ 'hero.title-1' | translate }}<br />{{ 'hero.title-2' | translate }}
+      </h1>
+      <p class="text-muted text-xl">{{ 'hero.lead' | translate }}</p>
+      <div class="flex flex-wrap gap-3">
+        <a routerLink="/" fragment="projects" class="btn btn-primary">{{
+          'hero.cta' | translate
+        }}</a>
+        <a [href]="data.social.github" target="_blank" rel="noopener" class="btn btn-secondary">
+          GitHub
+          <ng-icon name="lucideArrowRight" size="20px" aria-hidden="true" />
+        </a>
       </div>
-    </main>
+    </div>
+    <img
+      src="img/stefano-silvestro.jpg"
+      [alt]="'projects.portrait' | translate"
+      width="1036"
+      height="1036"
+      fetchpriority="high"
+      class="rounded-tile animate-enter h-80 w-full bg-black object-cover [animation-delay:100ms] lg:h-[500px]"
+    />
   </div>
+
+  <div class="grid gap-4 lg:cols-tiles lg:gap-6">
+    <a
+      routerLink="/progetti/registro"
+      class="rounded-tile bg-primary text-page lift animate-enter hidden h-[300px] flex-col gap-3 overflow-hidden p-7 [animation-delay:200ms] lg:flex"
+    >
+      <span class="font-display text-title font-bold">Registro</span>
+      <span class="text-on-primary-muted">{{ 'hero.featured' | translate }}</span>
+      <img
+        src="img/registro.png"
+        alt=""
+        width="1440"
+        height="900"
+        class="h-[290px] w-full shrink-0 rounded-[14px] object-cover object-top"
+      />
+    </a>
+    <div
+      class="rounded-tile bg-accent animate-enter flex flex-col gap-5 p-7 [animation-delay:300ms]"
+    >
+      <h2 class="text-title">{{ 'hero.tools' | translate }}</h2>
+      <ul class="flex flex-wrap gap-2.5">
+        @for (tool of data.tools; track tool) {
+          <li
+            class="bg-surface flex min-h-10 items-center rounded-full px-4 text-base font-semibold"
+          >
+            {{ tool }}
+          </li>
+        }
+      </ul>
+    </div>
+    <div class="tile animate-enter flex flex-col gap-3 p-7 [animation-delay:400ms]">
+      <p class="font-display text-primary text-[64px] leading-none font-bold">5+</p>
+      <p class="text-lg">{{ 'hero.years' | translate }}</p>
+    </div>
+  </div>
+</section>
+
+<div
+  class="bg-ink text-page full-bleed relative mt-6 flex h-[72px] items-center overflow-hidden lg:h-24"
+>
+  <div
+    class="animate-marquee font-display flex w-max text-xl font-bold whitespace-nowrap lg:text-title"
+    [style.animation-play-state]="marqueePaused() ? 'paused' : 'running'"
+  >
+    @for (copy of [0, 1, 2, 3, 4, 5]; track copy) {
+      <ul class="flex" [attr.aria-hidden]="copy > 0 ? 'true' : null">
+        @for (item of data.marquee[lang()]; track item) {
+          <li class="flex gap-8 pr-8">{{ item }}<span aria-hidden="true">✦</span></li>
+        }
+      </ul>
+    }
+  </div>
+  <button
+    type="button"
+    class="bg-ink border-page ring-ink absolute right-3 ring-12 size-11 rounded-full border motion-reduce:hidden"
+    [attr.aria-label]="(marqueePaused() ? 'marquee.play' : 'marquee.pause') | translate"
+    (click)="marqueePaused.set(!marqueePaused())"
+  >
+    <ng-icon
+      [name]="marqueePaused() ? 'lucidePlay' : 'lucidePause'"
+      size="20px"
+      aria-hidden="true"
+    />
+  </button>
 </div>
 
-<app-privacy-banner></app-privacy-banner>
+<section id="about" class="section flex flex-col gap-6 lg:gap-8" aria-labelledby="about-title">
+  <h2 id="about-title" class="section-title">{{ 'title.about' | translate }}</h2>
+  <p class="tile reveal p-6 text-lg lg:p-12 lg:text-xl">{{ data.intro[lang()] }}</p>
+
+  <div class="lg:cols-3 hidden gap-6 lg:grid">
+    @for (area of data.areas; track area.eyebrow) {
+      <article class="tile lift reveal flex flex-col gap-3 p-7">
+        <p class="eyebrow text-muted">{{ area.eyebrow }}</p>
+        <h3 class="text-xl">{{ area.title[lang()] }}</h3>
+        <p class="text-muted">{{ area.text[lang()] }}</p>
+      </article>
+    }
+    <article class="rounded-tile bg-primary text-page lift reveal flex flex-col gap-3 p-7">
+      <p class="eyebrow text-on-primary-muted">{{ data.profile.eyebrow[lang()] }}</p>
+      <h3 class="text-xl">{{ data.profile.title[lang()] }}</h3>
+      <p class="text-on-primary-muted">{{ data.profile.text[lang()] }}</p>
+    </article>
+  </div>
+
+  <!-- Same content as an exclusive accordion on small screens -->
+  <div class="flex flex-col gap-2 lg:hidden">
+    @for (area of data.areas; track area.eyebrow) {
+      <details
+        name="areas"
+        class="group bg-surface open:bg-primary open:text-page rounded-[20px]"
+        [open]="$first"
+      >
+        <summary class="flex cursor-pointer list-none items-center gap-3 p-5">
+          <h3 class="flex-1 text-xl">{{ area.title[lang()] }}</h3>
+          <ng-icon
+            name="lucidePlus"
+            size="24px"
+            class="shrink-0 group-open:!hidden"
+            aria-hidden="true"
+          />
+          <ng-icon
+            name="lucideMinus"
+            size="24px"
+            class="!hidden shrink-0 group-open:!inline-block"
+            aria-hidden="true"
+          />
+        </summary>
+        <p class="text-on-primary-muted px-5 pb-5">{{ area.text[lang()] }}</p>
+      </details>
+    }
+    <details name="areas" class="group bg-surface open:bg-primary open:text-page rounded-[20px]">
+      <summary class="flex cursor-pointer list-none items-center gap-3 p-5">
+        <h3 class="flex-1 text-xl">{{ data.profile.title[lang()] }}</h3>
+        <ng-icon
+          name="lucidePlus"
+          size="24px"
+          class="shrink-0 group-open:!hidden"
+          aria-hidden="true"
+        />
+        <ng-icon
+          name="lucideMinus"
+          size="24px"
+          class="!hidden shrink-0 group-open:!inline-block"
+          aria-hidden="true"
+        />
+      </summary>
+      <p class="text-on-primary-muted px-5 pb-5">{{ data.profile.text[lang()] }}</p>
+    </details>
+  </div>
+</section>
+
+<section id="projects" class="pt-14 lg:px-10 lg:pt-24" aria-labelledby="projects-title">
+  <div class="mb-5 px-5 lg:mb-8 lg:px-0">
+    <h2 id="projects-title" class="section-title">{{ 'title.projects' | translate }}</h2>
+    <p class="text-muted flex items-center gap-2 lg:hidden">
+      {{ 'projects.swipe' | translate }}
+      <ng-icon name="lucideArrowRight" size="20px" aria-hidden="true" />
+    </p>
+  </div>
+  <ul class="rail lg:cols-3 lg:grid lg:gap-6">
+    @for (project of data.projects; track project.id) {
+      <li class="reveal w-[300px] shrink-0 snap-start lg:w-auto">
+        <app-project-card class="h-full" [project]="project" />
+      </li>
+    }
+  </ul>
+</section>
+
+<section id="experience" class="section" aria-labelledby="experience-title">
+  <h2 id="experience-title" class="section-title mb-6 lg:mb-8">
+    {{ 'title.experience' | translate }}
+  </h2>
+  <ol class="grid gap-4 lg:cols-2 lg:gap-6">
+    @for (item of data.experience; track item.company) {
+      <li
+        class="rounded-tile lift reveal flex flex-col gap-3 p-7"
+        [class]="$first ? 'bg-primary text-page' : 'bg-surface'"
+      >
+        <p class="eyebrow" [class]="$first ? 'text-on-primary-muted' : 'text-muted'">
+          {{ item.duration[lang()] }} · {{ item.company }}
+        </p>
+        <h3 class="text-xl">{{ item.role[lang()] }}</h3>
+        <p [class]="$first ? 'text-on-primary-muted' : 'text-muted'">
+          {{ item.description[lang()] }}
+        </p>
+      </li>
+    }
+  </ol>
+</section>
+
+<section id="skills" class="pt-14 lg:px-10 lg:pt-24" aria-labelledby="skills-title">
+  <div class="mb-5 px-5 lg:mb-8 lg:px-0">
+    <h2 id="skills-title" class="section-title">{{ 'title.skills' | translate }}</h2>
+    <p class="text-muted flex items-center gap-2 lg:hidden">
+      {{ 'projects.swipe' | translate }}
+      <ng-icon name="lucideArrowRight" size="20px" aria-hidden="true" />
+    </p>
+  </div>
+  <!-- Focusable so the swipe list can be scrolled with the keyboard -->
+  <div class="rail lg:cols-6 lg:grid lg:gap-6" tabindex="0">
+    @for (group of data.skills; track group.title) {
+      <div
+        class="tile reveal w-[300px] shrink-0 snap-start p-7 lg:w-auto"
+        [class]="$index < 3 ? 'lg:col-span-2' : 'lg:col-span-3'"
+      >
+        <h3 class="text-title">{{ group.title | translate }}</h3>
+        <ul>
+          @for (skill of group.items; track skill.name) {
+            <li class="flex items-center gap-3 py-2.5">
+              <span class="flex-1">{{ skill.name }}</span>
+              <span class="text-muted text-sm font-semibold">{{
+                levels[skill.level - 1] | translate
+              }}</span>
+              <span aria-hidden="true" class="flex gap-1">
+                @for (dot of [1, 2, 3]; track dot) {
+                  <span
+                    class="size-2.5 rounded-full"
+                    [class]="dot <= skill.level ? 'bg-primary' : 'bg-line'"
+                  ></span>
+                }
+              </span>
+            </li>
+          }
+        </ul>
+      </div>
+    }
+  </div>
+</section>
+
+<app-contact />
