@@ -2,6 +2,28 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.0.0](https://github.com/Cerebrobeso/steph/compare/v0.0.2...v1.0.0) (2026-12-22)
+
+### Features
+
+* add privacy banner and policy ([ce924d0](https://github.com/Cerebrobeso/steph/commit/ce924d0a27263fabe3a8b190fd7e81f3c274f154))
+* add privacy banner and policy ([2d14002](https://github.com/Cerebrobeso/steph/commit/2d1400214e215262d8816e2d901fb78aefe9fcc2))
+* add umami link ([86be6e2](https://github.com/Cerebrobeso/steph/commit/86be6e202b31273951fb32c589a5296338f99ec4))
+* add umami link ([bdf2f8c](https://github.com/Cerebrobeso/steph/commit/bdf2f8ca7ef2c1c333649c242d6ab4cb9fe0039d))
+* redesign the portfolio ([1e20268](https://github.com/Cerebrobeso/steph/commit/1e202688e1a37d56cd0bb2747c953c74e2c008cd))
+
+### Bug Fixes
+
+* add animated gradient to header title for improved style ([0b55fc6](https://github.com/Cerebrobeso/steph/commit/0b55fc66dbfa0c29594e067efb4410cd203eabf3))
+* correct typo in portfolio data (WordPress) ([83890d9](https://github.com/Cerebrobeso/steph/commit/83890d91c1a1e0a895f95e76307659678dba0cfd))
+* fix sidebar button visibility logic ([63f977a](https://github.com/Cerebrobeso/steph/commit/63f977aea545c21791adfeb6f81c0f842377d287))
+* home redirect ([b67b2fd](https://github.com/Cerebrobeso/steph/commit/b67b2fd660aab7a6a33c0d5c2a596a417678b351))
+* home redirect ([c46aee1](https://github.com/Cerebrobeso/steph/commit/c46aee1792d69aef7cb98617867550bce26cee8e))
+* privacy banner size ([c42266c](https://github.com/Cerebrobeso/steph/commit/c42266cbb9dfd3daebea8202f77c5c1b0321d12b))
+* privacy banner size ([867235c](https://github.com/Cerebrobeso/steph/commit/867235c0d31a90938a42770fe983e59e20cfc7a4))
+* standardize email translation in i18n file ([3230f0d](https://github.com/Cerebrobeso/steph/commit/3230f0d6df2380933acde7fc8ec4260f614fd60b))
+* upgrade Angular to v22 and resync spartan-ng component library ([78a945d](https://github.com/Cerebrobeso/steph/commit/78a945dc6fbd397e6b2c71cdf5b73cd522d48263))
+
 ## [0.0.2](https://github.com/Cerebrobeso/steph/compare/v0.0.1...v0.0.2) (2025-12-19)
 
 
