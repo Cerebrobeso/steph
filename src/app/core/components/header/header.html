@@ -8,7 +8,8 @@
       <a
         routerLink="/"
         [fragment]="link.fragment"
-        class="hover:bg-surface flex min-h-11 items-center rounded-full px-3.5 text-base font-semibold transition"
+        class="hover:bg-surface flex min-h-11 items-center justify-center rounded-full px-3.5 text-base font-semibold transition"
+        [class]="link.width"
         >{{ link.label | translate }}</a
       >
     }
@@ -25,7 +26,9 @@
         </button>
       }
     </div>
-    <a routerLink="/" fragment="contact" class="btn btn-dark">{{ 'contact.write' | translate }}</a>
+    <a routerLink="/" fragment="contact" class="btn btn-dark min-w-[142px]">{{
+      'contact.write' | translate
+    }}</a>
   </nav>
 
   <button type="button" class="btn btn-secondary lg:hidden" popovertarget="site-menu">
@@ -36,7 +39,7 @@
     #menu
     id="site-menu"
     popover
-    class="bg-page text-ink m-0 h-dvh max-h-none w-screen max-w-none p-0 transition-discrete duration-300 open:translate-y-0 lg:hidden starting:open:-translate-y-8"
+    class="bg-page text-ink m-0 h-dvh max-h-none w-screen max-w-none p-0 -translate-y-8 opacity-0 transition-discrete duration-300 open:translate-y-0 open:opacity-100 lg:hidden starting:open:-translate-y-8 starting:open:opacity-0"
   >
     <div class="flex h-20 items-center justify-between px-5">
       <span class="font-display text-xl font-bold">Stefano Silvestro</span>
@@ -50,7 +53,7 @@
       </button>
     </div>
     <nav class="px-5" [attr.aria-label]="'nav.main' | translate">
-      <div class="tile flex flex-col items-start p-4">
+      <div class="tile animate-enter flex flex-col items-start p-4 [animation-delay:100ms]">
         @for (link of links; track link.fragment) {
           <a
             routerLink="/"
@@ -60,6 +63,8 @@
             >{{ link.label | translate }}</a
           >
         }
+      </div>
+      <div class="animate-enter mt-2 flex gap-2 [animation-delay:200ms]">
         <div class="border-muted flex rounded-full border p-0.5">
           @for (lang of languages; track lang) {
             <button
@@ -73,14 +78,14 @@
             </button>
           }
         </div>
+        <a
+          routerLink="/"
+          fragment="contact"
+          class="btn btn-dark flex-1"
+          (click)="menu.hidePopover()"
+          >{{ 'contact.write' | translate }}</a
+        >
       </div>
-      <a
-        routerLink="/"
-        fragment="contact"
-        class="btn btn-dark mt-2 w-full"
-        (click)="menu.hidePopover()"
-        >{{ 'contact.write' | translate }}</a
-      >
     </nav>
   </div>
 </header>

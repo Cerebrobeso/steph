@@ -13,9 +13,9 @@ export class Header {
   protected readonly language = inject(LanguageService);
   protected readonly languages = ['it', 'en'] as const;
   protected readonly links = [
-    { fragment: 'about', label: 'nav.about' },
-    { fragment: 'projects', label: 'nav.projects' },
-    { fragment: 'experience', label: 'nav.experience' },
-    { fragment: 'skills', label: 'nav.skills' },
+    { fragment: 'about', label: 'nav.about', width: 'min-w-[94px]' },
+    { fragment: 'projects', label: 'nav.projects', width: 'min-w-[92px]' },
+    { fragment: 'experience', label: 'nav.experience', width: 'min-w-[114px]' },
+    { fragment: 'skills', label: 'nav.skills', width: 'min-w-[126px]' },
   ];
 }

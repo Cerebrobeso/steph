@@ -1,28 +1,43 @@
 <section class="flex flex-col gap-4 px-5 lg:gap-6 lg:px-10">
-  <div class="lg:cols-hero flex flex-col-reverse gap-4 lg:grid lg:gap-6">
-    <div class="tile animate-enter flex flex-col justify-center gap-6 p-6 lg:p-12">
+  <div
+    class="lg:cols-hero max-lg:rounded-tile max-lg:bg-surface max-lg:flow-root max-lg:p-5 lg:grid lg:gap-6  mt-10 md:mt-0"
+  >
+    <picture class="contents">
+      <source class="hidden" media="(max-width: 1023px)" srcset="img/stefano-silvestro-volto.jpg" />
+      <img
+        src="img/stefano-silvestro.jpg"
+        [alt]="'projects.portrait' | translate"
+        width="1036"
+        height="1036"
+        fetchpriority="high"
+        class="lg:rounded-tile animate-enter float-right -mt-10 -mr-6 mb-2 ml-3 size-28 rounded-full bg-black object-cover object-top [animation-delay:100ms] [shape-margin:12px] [shape-outside:circle()_border-box] md:mt-0 md:mr-0 lg:order-1 lg:m-0 lg:h-[500px] lg:w-full lg:object-center"
+      />
+    </picture>
+    <div
+      class="lg:rounded-tile lg:bg-surface animate-enter lg:flex lg:flex-col lg:justify-center lg:gap-6 lg:p-12"
+    >
       <h1 class="page-title">
         {{ 'hero.title-1' | translate }}<br />{{ 'hero.title-2' | translate }}
       </h1>
-      <p class="text-muted text-xl">{{ 'hero.lead' | translate }}</p>
-      <div class="flex flex-wrap gap-3">
-        <a routerLink="/" fragment="projects" class="btn btn-primary">{{
-          'hero.cta' | translate
-        }}</a>
-        <a [href]="data.social.github" target="_blank" rel="noopener" class="btn btn-secondary">
+      <p class="text-muted mt-4 text-xl lg:mt-0">{{ 'hero.lead' | translate }}</p>
+      <div class="clear-both flex flex-wrap gap-2 pt-5 lg:gap-3 lg:pt-0">
+        <a
+          routerLink="/"
+          fragment="projects"
+          class="btn btn-primary whitespace-nowrap max-lg:flex-auto max-lg:px-3"
+          >{{ 'hero.cta' | translate }}</a
+        >
+        <a
+          [href]="data.social.github"
+          target="_blank"
+          rel="noopener"
+          class="btn btn-secondary whitespace-nowrap max-lg:flex-auto max-lg:px-3"
+        >
           GitHub
           <ng-icon name="lucideArrowRight" size="20px" aria-hidden="true" />
         </a>
       </div>
     </div>
-    <img
-      src="img/stefano-silvestro.jpg"
-      [alt]="'projects.portrait' | translate"
-      width="1036"
-      height="1036"
-      fetchpriority="high"
-      class="rounded-tile animate-enter h-80 w-full bg-black object-cover [animation-delay:100ms] lg:h-[500px]"
-    />
   </div>
 
   <div class="grid gap-4 lg:cols-tiles lg:gap-6">
@@ -55,17 +70,19 @@
       </ul>
     </div>
     <div class="tile animate-enter flex flex-col gap-3 p-7 [animation-delay:400ms]">
-      <p class="font-display text-primary text-[64px] leading-none font-bold">5+</p>
-      <p class="text-lg">{{ 'hero.years' | translate }}</p>
+      <p class="font-display text-primary text-[64px] leading-none font-bold">
+        5+ <span class="text-title">{{ 'hero.years' | translate }}</span>
+      </p>
+      <p class="text-lg">{{ 'hero.sub-years' | translate }}</p>
     </div>
   </div>
 </section>
 
 <div
-  class="bg-ink text-page full-bleed relative mt-6 flex h-[72px] items-center overflow-hidden lg:h-24"
+  class="bg-ink text-page full-bleed relative mt-6 hidden h-24 items-center overflow-hidden lg:flex"
 >
   <div
-    class="animate-marquee font-display flex w-max text-xl font-bold whitespace-nowrap lg:text-title"
+    class="animate-marquee font-display text-title flex w-max font-bold whitespace-nowrap"
     [style.animation-play-state]="marqueePaused() ? 'paused' : 'running'"
   >
     @for (copy of [0, 1, 2, 3, 4, 5]; track copy) {
@@ -114,7 +131,7 @@
     @for (area of data.areas; track area.eyebrow) {
       <details
         name="areas"
-        class="group bg-surface open:bg-primary open:text-page rounded-[20px]"
+        class="accordion group bg-surface open:bg-primary open:text-page rounded-[20px]"
         [open]="$first"
       >
         <summary class="flex cursor-pointer list-none items-center gap-3 p-5">
@@ -122,36 +139,31 @@
           <ng-icon
             name="lucidePlus"
             size="24px"
-            class="shrink-0 group-open:!hidden"
-            aria-hidden="true"
-          />
-          <ng-icon
-            name="lucideMinus"
-            size="24px"
-            class="!hidden shrink-0 group-open:!inline-block"
+            class="shrink-0 transition-transform duration-300 group-open:rotate-45"
             aria-hidden="true"
           />
         </summary>
-        <p class="text-on-primary-muted px-5 pb-5">{{ area.text[lang()] }}</p>
+        <div>
+          <p class="text-on-primary-muted px-5 pb-5">{{ area.text[lang()] }}</p>
+        </div>
       </details>
     }
-    <details name="areas" class="group bg-surface open:bg-primary open:text-page rounded-[20px]">
+    <details
+      name="areas"
+      class="accordion group bg-surface open:bg-primary open:text-page rounded-[20px]"
+    >
       <summary class="flex cursor-pointer list-none items-center gap-3 p-5">
         <h3 class="flex-1 text-xl">{{ data.profile.title[lang()] }}</h3>
         <ng-icon
           name="lucidePlus"
           size="24px"
-          class="shrink-0 group-open:!hidden"
-          aria-hidden="true"
-        />
-        <ng-icon
-          name="lucideMinus"
-          size="24px"
-          class="!hidden shrink-0 group-open:!inline-block"
+          class="shrink-0 transition-transform duration-300 group-open:rotate-45"
           aria-hidden="true"
         />
       </summary>
-      <p class="text-on-primary-muted px-5 pb-5">{{ data.profile.text[lang()] }}</p>
+      <div>
+        <p class="text-on-primary-muted px-5 pb-5">{{ data.profile.text[lang()] }}</p>
+      </div>
     </details>
   </div>
 </section>

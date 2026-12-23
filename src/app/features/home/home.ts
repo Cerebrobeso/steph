@@ -1,12 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { NgIcon, provideIcons } from '@ng-icons/core';
-import {
-  lucideArrowRight,
-  lucideMinus,
-  lucidePause,
-  lucidePlay,
-  lucidePlus,
-} from '@ng-icons/lucide';
+import { lucideArrowRight, lucidePause, lucidePlay, lucidePlus } from '@ng-icons/lucide';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { Contact } from '../../core/components/contact/contact';
@@ -19,9 +13,7 @@ import { SeoService } from '../../shared/services/seo.service';
 @Component({
   selector: 'app-home',
   imports: [RouterLink, TranslatePipe, Contact, ProjectCard, NgIcon],
-  viewProviders: [
-    provideIcons({ lucideArrowRight, lucideMinus, lucidePause, lucidePlay, lucidePlus }),
-  ],
+  viewProviders: [provideIcons({ lucideArrowRight, lucidePause, lucidePlay, lucidePlus })],
   templateUrl: './home.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

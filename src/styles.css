@@ -180,6 +180,32 @@
   }
 }
 
+/* <details> that opens and closes smoothly; it snaps where ::details-content is unsupported */
+@media (prefers-reduced-motion: no-preference) {
+  .accordion {
+    transition:
+      background-color 0.3s,
+      color 0.3s;
+  }
+  .accordion::details-content {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 0.3s,
+      opacity 0.3s,
+      content-visibility 0.3s allow-discrete;
+  }
+  .accordion[open]::details-content {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+  .accordion > div {
+    min-height: 0;
+    overflow: hidden;
+  }
+}
+
 /* Reveal on scroll: content stays visible where scroll timelines are unsupported */
 @media screen and (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
