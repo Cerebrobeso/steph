@@ -16,7 +16,8 @@
 		"cta": "See the projects",
 		"featured": "My personal finance app",
 		"tools": "What I use",
-		"years": "years across apps, websites and design. Currently Web Application Developer at KerberosWeb."
+		"sub-years": "across apps, websites and design. Currently Web Application Developer at KerberosWeb.",
+		"years": "years"
 	},
 	"projects": {
 		"swipe": "Swipe sideways",
