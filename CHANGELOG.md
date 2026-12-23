@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.0.1](https://github.com/Cerebrobeso/steph/compare/v1.0.0...v1.0.1) (2026-12-23)
+
+### Bug Fixes
+
+* stable language menu, tighter mobile layout and open/close animations ([db57140](https://github.com/Cerebrobeso/steph/commit/db57140edf0d386efa5a1d30da88e4888271539e))
+
 ## [1.0.0](https://github.com/Cerebrobeso/steph/compare/v0.0.2...v1.0.0) (2026-12-22)
 
 ### Features
